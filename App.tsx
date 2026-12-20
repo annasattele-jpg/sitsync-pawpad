@@ -1283,6 +1283,66 @@ export default function App() {
                 </button>
               </div>
             </section>
+            {activePet && isEditing && (
+  <section className="bg-white/95 rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
+    <div className="grid grid-cols-2 gap-3">
+      <div>
+        <label className="block text-xs font-bold text-slate-600 mb-1">
+          Pet name
+        </label>
+        <input
+          type="text"
+          value={activePet.name}
+          onChange={(e) => updateActivePet({ name: e.target.value })}
+          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+          placeholder="Pet name"
+        />
+      </div>
+      <div>
+        <label className="block text-xs font-bold text-slate-600 mb-1">
+          Species
+        </label>
+        <select
+          value={activePet.species}
+          onChange={(e) => updateActivePet({ species: e.target.value })}
+          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+        >
+          <option value="dog">Dog</option>
+          <option value="cat">Cat</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label className="block text-xs font-bold text-slate-600 mb-1">
+        Pet color
+      </label>
+      <div className="flex flex-wrap gap-2">
+        {[
+          { name: "teal", className: "bg-teal-500" },
+          { name: "rose", className: "bg-rose-500" },
+          { name: "amber", className: "bg-amber-500" },
+          { name: "indigo", className: "bg-indigo-500" },
+          { name: "emerald", className: "bg-emerald-500" },
+          { name: "violet", className: "bg-violet-500" },
+        ].map((c) => (
+          <button
+            key={c.name}
+            type="button"
+            onClick={() => updateActivePet({ color: c.name })}
+            className={`w-7 h-7 rounded-full ${c.className} ${
+              activePet.color === c.name
+                ? "ring-2 ring-offset-2 ring-slate-800"
+                : ""
+            }`}
+            aria-label={`Set pet color to ${c.name}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
             {activePet && (
               <section className="bg-white/95 rounded-2xl p-4 shadow-sm border border-teal-100 space-y-3">
